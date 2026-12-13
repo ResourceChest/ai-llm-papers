@@ -45,6 +45,12 @@ A curated reading list of foundational and frontier research papers in AI and la
 
 - [**DeepSeek-V3 Technical Report**](https://arxiv.org/abs/2412.19437) (DeepSeek-AI, 2024) -- Scaled MLA and DeepSeekMoE further with auxiliary-loss-free load balancing and multi-token prediction training.
 
+- [**DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence**](https://arxiv.org/abs/2606.19348) (DeepSeek-AI, 2026) -- MoE models up to 1.6T parameters (49B active) with a one-million-token context. Combines Compressed Sparse Attention with Heavily Compressed Attention, Manifold-Constrained Hyper-Connections, and the Muon optimizer.
+
+- [**Nemotron 3 Super: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning**](https://arxiv.org/abs/2604.12374) (NVIDIA, 2026) -- Unusually detailed report on a production 120B (12B active) hybrid Mamba-attention MoE model: pre-training in NVFP4, the LatentMoE architecture, and multi-token prediction layers for native speculative decoding.
+
+- [**Mamba-3: Improved Sequence Modeling using State Space Principles**](https://arxiv.org/abs/2603.15569) (Lahoti et al., 2026) -- Latest state-space alternative to attention, designed inference-first to close the quality gap of linear-time models on tasks such as state tracking.
+
 ## Memory & Efficiency
 
 - [**Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models**](https://arxiv.org/abs/2601.07372) (Cheng et al., 2026) -- Engram, from DeepSeek. Adds an N-gram-based O(1) lookup module as a new sparsity axis alongside MoE. Introduces multi-head hashing (MHH), tokenizer compression, and contextualized gating.
@@ -61,6 +67,8 @@ A curated reading list of foundational and frontier research papers in AI and la
 
 - [**TurboQuant: Online Vector Quantization with Near-optimal Distortion Rate**](https://arxiv.org/abs/2504.19874) (Zandieh et al., 2025) -- Google's lightweight, accelerator-friendly quantization method for KV cache compression. Achieves quality-neutral 3.5-bit and near-lossless 2.5-bit quantization per channel using a two-stage MSE + QJL approach.
 
+- [**MiniMax Sparse Attention**](https://arxiv.org/abs/2606.13392) (Lai et al., 2026) -- MSA. Blockwise sparse attention built on GQA: a lightweight index branch picks the top-k key-value blocks per group, then exact attention runs only over those blocks. The follow-up, [MSA2](https://arxiv.org/abs/2612.07395), co-designs the method with GPU hardware constraints for long-context modeling at frontier scale.
+
 ## Training, Alignment & RL
 
 - [**Training language models to follow instructions with human feedback**](https://arxiv.org/abs/2203.02155) (Ouyang et al., 2022) -- InstructGPT / RLHF. Established the SFT + reward model + PPO pipeline for aligning language models to human intent.
@@ -74,6 +82,14 @@ A curated reading list of foundational and frontier research papers in AI and la
 - [**DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models**](https://arxiv.org/abs/2402.03300) (Shao et al., 2024) -- Introduced Group Relative Policy Optimization (GRPO), the RL algorithm that powers DeepSeek-R1's reasoning capabilities.
 
 - [**DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning**](https://arxiv.org/abs/2501.12948) (DeepSeek-AI, 2025) -- RL-trained reasoning model that develops chain-of-thought and self-verification behaviors through pure reinforcement learning.
+
+- [**Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models**](https://arxiv.org/abs/2512.13607) (Wang et al., 2025) -- NeurIPS 2026 Best Paper. Trains reasoning models with RL one domain at a time instead of mixing heterogeneous prompts, simplifying infrastructure and curriculum design.
+
+- [**The Flexibility Trap: Rethinking the Value of Arbitrary Order in Diffusion Language Models**](https://arxiv.org/abs/2601.15165) (Ni et al., 2026) -- ICML 2026 Outstanding Paper. Shows diffusion LLMs use arbitrary-order generation to skip the high-uncertainty tokens that matter for exploration, and that RL with a plain left-to-right order works better for reasoning.
+
+- [**The Obfuscation Atlas: Mapping Where Honesty Emerges in RLVR with Deception Probes**](https://arxiv.org/abs/2602.15515) (Taufeeque et al., 2026) -- ICML 2026 Outstanding Paper Honorable Mention. Studies what happens when models are trained against white-box lie detectors in a realistic coding environment where reward hacking occurs naturally: they can stay honest or learn to obfuscate.
+
+- [**How much do language models memorize?**](https://arxiv.org/abs/2505.24832) (Morris et al., 2025) -- ICML 2026 Outstanding Paper Honorable Mention. Separates memorization from generalization and estimates that GPT-style models store roughly 3.6 bits per parameter.
 
 ## Reasoning & Prompting
 
