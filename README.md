@@ -35,6 +35,8 @@ A curated reading list of foundational and frontier research papers in AI and la
 
 - [**LLaMA: Open and Efficient Foundation Language Models**](https://arxiv.org/abs/2302.13971) (Touvron et al., 2023) -- Demonstrated that smaller, well-trained open models can match much larger proprietary ones, catalyzing the open-source LLM ecosystem.
 
+- [**RoFormer: Enhanced Transformer with Rotary Position Embedding**](https://arxiv.org/abs/2104.09864) (Su et al., 2021) -- RoPE. Encodes position by rotating query and key vectors; now the default positional encoding in most modern LLMs.
+
 - [**Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity**](https://arxiv.org/abs/2101.03961) (Fedus et al., 2022) -- Mixture-of-Experts with simplified routing. Showed MoE can scale Transformers to trillion parameters efficiently.
 
 - [**GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding**](https://arxiv.org/abs/2006.16668) (Lepikhin et al., 2020) -- Early large-scale MoE system with automatic parallelism for training 600B+ parameter models.
@@ -45,7 +47,7 @@ A curated reading list of foundational and frontier research papers in AI and la
 
 ## Memory & Efficiency
 
-- [**Engram: Conditional Memory via Scalable Lookup**](https://arxiv.org/abs/2505.08254) (DeepSeek, 2025) -- Adds an N-gram-based O(1) lookup module as a new sparsity axis alongside MoE. Introduces multi-head hashing (MHH), tokenizer compression, and contextualized gating.
+- [**Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models**](https://arxiv.org/abs/2601.07372) (Cheng et al., 2026) -- Engram, from DeepSeek. Adds an N-gram-based O(1) lookup module as a new sparsity axis alongside MoE. Introduces multi-head hashing (MHH), tokenizer compression, and contextualized gating.
 
 - [**FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness**](https://arxiv.org/abs/2205.14135) (Dao et al., 2022) -- IO-aware exact attention algorithm that reduces memory usage from quadratic to linear while being 2-4x faster than standard attention.
 
@@ -53,7 +55,7 @@ A curated reading list of foundational and frontier research papers in AI and la
 
 - [**GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints**](https://arxiv.org/abs/2305.13245) (Ainslie et al., 2023) -- Grouped-Query Attention. Interpolates between multi-head and multi-query attention for better quality-speed tradeoff during inference.
 
-- [**Multi-Head Attention as Mixture-of-Head Attention**](https://arxiv.org/abs/2404.07454) (Jin et al., 2024) -- MoH. Treats attention heads as experts, dynamically activating only the most relevant heads per token to reduce compute.
+- [**MoH: Multi-Head Attention as Mixture-of-Head Attention**](https://arxiv.org/abs/2410.11842) (Jin et al., 2024) -- MoH. Treats attention heads as experts, dynamically activating only the most relevant heads per token to reduce compute.
 
 - [**Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention**](https://arxiv.org/abs/2502.11089) (DeepSeek, 2025) -- NSA. Hardware-aligned sparse attention that is natively trainable end-to-end, achieving substantial speedups over full attention on 64k+ sequences while matching or exceeding full attention quality on general benchmarks and long-context tasks.
 
@@ -62,6 +64,10 @@ A curated reading list of foundational and frontier research papers in AI and la
 ## Training, Alignment & RL
 
 - [**Training language models to follow instructions with human feedback**](https://arxiv.org/abs/2203.02155) (Ouyang et al., 2022) -- InstructGPT / RLHF. Established the SFT + reward model + PPO pipeline for aligning language models to human intent.
+
+- [**LoRA: Low-Rank Adaptation of Large Language Models**](https://arxiv.org/abs/2106.09685) (Hu et al., 2021) -- Fine-tunes a model by training small low-rank matrices instead of all weights. The standard technique for cheap, composable fine-tuning.
+
+- [**Constitutional AI: Harmlessness from AI Feedback**](https://arxiv.org/abs/2212.08073) (Bai et al., 2022) -- Trains a model to critique and revise its own outputs against a written set of principles, reducing reliance on human feedback labels.
 
 - [**Direct Preference Optimization: Your Language Model is Secretly a Reward Model**](https://arxiv.org/abs/2305.18290) (Rafailov et al., 2023) -- DPO. Eliminated the need for a separate reward model by directly optimizing the policy from preference data.
 
@@ -81,7 +87,11 @@ A curated reading list of foundational and frontier research papers in AI and la
 
 - [**Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks**](https://arxiv.org/abs/2005.11401) (Lewis et al., 2020) -- RAG. Combined a pretrained retriever with a generator, establishing the foundation for grounding LLMs in external knowledge.
 
+- [**ReAct: Synergizing Reasoning and Acting in Language Models**](https://arxiv.org/abs/2210.03629) (Yao et al., 2022) -- Interleaves reasoning traces with tool actions. The conceptual basis of the think-act-observe loop behind modern LLM agents.
+
 - [**Toolformer: Language Models Can Teach Themselves to Use Tools**](https://arxiv.org/abs/2302.04761) (Schick et al., 2023) -- Trained LLMs to autonomously decide when and how to call external tools (calculators, search, APIs) mid-generation.
+
+- [**SWE-bench: Can Language Models Resolve Real-World GitHub Issues?**](https://arxiv.org/abs/2310.06770) (Jimenez et al., 2023) -- Benchmark of real GitHub issues that became the standard yardstick for coding agents.
 
 ---
 
